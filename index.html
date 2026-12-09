@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Prototype Sistem Pengelolaan Pengaduan SI PACE DUMAN">
+  <title>SI PACE DUMAN | Layanan Pengaduan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" onclick="showPage('home');return false;">
+      <span class="brand-mark">P</span>
+      <span><b>SI PACE DUMAN</b><small>Sistem Pengelolaan Pengaduan</small></span>
+    </a>
+    <nav>
+      <button class="nav-link active" data-page="home" onclick="showPage('home')">Beranda</button>
+      <button class="nav-link" data-page="submit" onclick="showPage('submit')">Buat Pengaduan</button>
+      <button class="nav-link" data-page="track" onclick="showPage('track')">Lacak Pengaduan</button>
+      <button class="nav-link" data-page="admin" onclick="showPage('admin')">Login Admin</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="page-home" class="page active">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">LAYANAN ASPIRASI MASYARAKAT</span>
+          <h1>Sampaikan laporan,<br><em>kami siap mendengar.</em></h1>
+          <p>SI PACE DUMAN membantu masyarakat menyampaikan pengaduan, kritik, saran, maupun apresiasi serta memantau perkembangannya dengan nomor tiket.</p>
+          <div class="hero-actions">
+            <button class="btn primary" onclick="showPage('submit')">Buat Pengaduan <span>→</span></button>
+            <button class="btn secondary" onclick="showPage('track')">Lacak Tiket</button>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-card card-one"><span class="art-icon">✉</span><b>Pengaduan terkirim</b><small>Laporan tercatat dalam sistem</small></div>
+          <div class="art-circle">P</div>
+          <div class="art-card card-two"><span class="check">✓</span><b>Status terpantau</b><small>Perkembangan lebih jelas</small></div>
+        </div>
+      </div>
+      <div class="section-heading"><span class="eyebrow">ALUR LAYANAN</span><h2>Mudah dalam tiga langkah</h2></div>
+      <div class="steps">
+        <article class="step"><span>01</span><h3>Kirim laporan</h3><p>Isi formulir dengan informasi yang jelas dan sesuai.</p></article>
+        <article class="step"><span>02</span><h3>Simpan nomor tiket</h3><p>Nomor tiket digunakan untuk memantau laporan.</p></article>
+        <article class="step"><span>03</span><h3>Pantau perkembangan</h3><p>Lihat status dan riwayat tindak lanjut laporan.</p></article>
+      </div>
+      <div class="notice">
+        <b>Tata Cara dan Peraturan Pengaduan</b>
+        <p><a href="https://drive.google.com/drive/u/1/folders/1toKFdX8QTu4Pvf4yTy2O1ChsJKv2x8-9" target="_blank" rel="noopener noreferrer">Buka panduan pengaduan ↗</a></p>
+      </div>
+      <div class="notice">
+        <b>Saluran WhatsApp SI PACE DUMAN</b>
+        <p><a href="https://www.whatsapp.com/channel/0029Vamo7Sd9sBIDUiVVe21Q" target="_blank" rel="noopener noreferrer">Ikuti saluran WhatsApp ↗</a></p>
+      </div>
+      <div class="notice">
+        <b>Survei Integritas</b>
+        <p><a href="https://docs.google.com/forms/d/e/1FAIpQLScYXtrrfEgSJcM2QE9lQJ7GNj13e7-swxJNHu_FRXpOMst3vQ/viewform" target="_blank" rel="noopener noreferrer">Isi survei di Google Form ↗</a></p>
+      </div>
+    </section>
+
+    <section id="page-submit" class="page">
+      <div class="page-intro"><span class="eyebrow">FORMULIR MASYARAKAT</span><h1>Buat Pengaduan</h1><p>Lengkapi informasi berikut agar laporan lebih mudah dipahami dan ditindaklanjuti.</p></div>
+      <form id="complaintForm" class="panel form-panel">
+        <div class="form-grid">
+          <label>Nama lengkap<input name="name" required maxlength="80" placeholder="Masukkan nama Anda"></label>
+          <label>Email atau nomor HP<input name="contact" required maxlength="100" placeholder="Kontak yang dapat dihubungi"></label>
+          <label>Jenis laporan<select name="type" required><option value="">Pilih jenis laporan</option><option>Pengaduan</option><option>Kritik</option><option>Saran</option><option>Apresiasi</option></select></label>
+          <label class="full">Subjek laporan<input name="subject" required maxlength="120" placeholder="Ringkasan singkat laporan"></label>
+          <label class="full">Isi laporan<textarea name="message" required minlength="10" maxlength="2000" rows="6" placeholder="Jelaskan kejadian, lokasi, waktu, dan informasi pendukung lainnya..."></textarea></label>
+        </div>
+        <div class="form-foot"><p>Pastikan informasi yang disampaikan benar dan tidak memuat data sensitif yang tidak diperlukan.</p><button class="btn primary" type="submit">Kirim Pengaduan <span>→</span></button></div>
+      </form>
+      <div id="submittedBox" class="panel success-panel hidden"></div>
+    </section>
+
+    <section id="page-track" class="page">
+      <div class="page-intro"><span class="eyebrow">PEMANTAUAN LAPORAN</span><h1>Lacak Pengaduan</h1><p>Masukkan nomor tiket yang diperoleh setelah mengirim laporan.</p></div>
+      <form id="trackForm" class="track-search panel">
+        <input id="ticketInput" required placeholder="Contoh: PCD-20261207-12AB34CD56EF7890" aria-label="Nomor tiket">
+        <button class="btn primary" type="submit">Cari Tiket</button>
+      </form>
+      <div id="trackResult"></div>
+    </section>
+
+    <section id="page-admin" class="page">
+      <div class="page-intro"><span class="eyebrow">AREA PETUGAS • AKSES TERBATAS</span><h1>Login Admin</h1><p>Masuk untuk mengelola laporan dan memantau tindak lanjut.</p></div>
+      <div id="adminLogin" class="panel login-panel">
+        <div class="login-symbol">⌑</div><h2>Akses Admin</h2><p>Gunakan akun resmi petugas yang telah terdaftar.</p>
+        <form id="loginForm">
+          <label>Email admin<input name="email" type="email" required autocomplete="username" placeholder="Email admin"></label>
+          <label>Password<input name="password" type="password" required autocomplete="current-password" placeholder="Password"></label>
+          <button class="btn primary full-btn" type="submit">Masuk ke Dashboard</button>
+        </form>
+      </div>
+      <div id="adminPanel" class="hidden">
+        <div class="admin-toolbar"><div><b>Ringkasan pengaduan</b><small id="adminWelcome">Petugas SI PACE DUMAN</small></div><button class="btn secondary small" onclick="logoutAdmin()">Keluar</button></div>
+        <div class="stats">
+          <article class="stat"><span>Total laporan</span><b id="statTotal">0</b></article>
+          <article class="stat"><span>Menunggu</span><b id="statWaiting">0</b></article>
+          <article class="stat"><span>Diproses</span><b id="statProcess">0</b></article>
+          <article class="stat"><span>Selesai</span><b id="statDone">0</b></article>
+        </div>
+        <div class="panel list-panel">
+          <div class="list-heading"><div><h2>Daftar Pengaduan</h2><p>Data laporan dari database SI PACE DUMAN.</p></div><button class="btn secondary small" onclick="exportCSV()">Ekspor CSV ↓</button></div>
+          <div class="filters"><input id="adminSearch" placeholder="Cari tiket, nama, atau subjek..." oninput="renderAdmin()"><select id="statusFilter" onchange="renderAdmin()"><option value="">Semua status</option><option>Menunggu Verifikasi</option><option>Diproses</option><option>Menunggu Informasi</option><option>Selesai</option></select></div>
+          <div id="complaintList" class="complaint-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="footer-brand"><span class="brand-mark">P</span><b>SI PACE DUMAN</b></div></footer>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
